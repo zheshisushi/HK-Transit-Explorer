@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "home_parts.html" import route_form,map_view,metrics,tools %}
+{% block title %}Your city, connected · HK Transit Explorer{% endblock %}
+{% block content %}
+<section class="column-hero"><div class="column-intro"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> BUILT AROUND YOUR NEXT STOP</p><h1 class="home-main-title">{{ t('home_h1') }}</h1><p class="hero-copy">{{ t('home_lede_short') }}</p><div class="actions-row"><a class="btn btn-primary" href="#route-search">{{ t('btn_search_route') }} →</a><a class="btn btn-outline" href="{{ url_for('journey') }}">{{ t('btn_find_direct') }}</a></div><p class="column-source">{{ t('static_notice') }}</p></div><div class="column-atlas">{{ map_view(network,t,true) }}{% if featured_route %}<a class="floating-service" href="{{ url_for('route_detail',route_id=1001) }}"><span class="service-ticket-number">{{ featured_route.route_name_en }}</span><span><small>{{ featured_route.operator_codes }} / ROUTE {{ featured_route.route_id }}</small><strong>{{ name(featured_route,'start_name') }}<br>↳ {{ name(featured_route,'end_name') }}</strong></span><span class="ticket-fare">{{ format_fare(featured_route.full_fare) }}<small>{{ t('th_fare') }}</small></span></a>{% endif %}</div></section>
+<section class="column-search-section"><div class="column-section-copy"><span class="micro-label">THE NETWORK, AT YOUR FINGERTIPS</span><h2>A familiar route.<br>A clearer picture.</h2><p>{{ t('route_ready') }}</p><a class="text-link" href="{{ url_for('route_search',q='1',mode='prefix') }}">Explore routes starting with 1 ↗</a></div>{{ route_form(operators,t) }}</section>
+{{ metrics(totals,t) }}{{ tools(t,totals) }}
+{% endblock %}

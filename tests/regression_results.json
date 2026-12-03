@@ -1,0 +1,7 @@
+{
+  "total": 20,
+  "passed": 20,
+  "failures": [],
+  "errors": [],
+  "scope": "Isolated SQLite copy; rendered HTML checks and actual request/response behavior."
+}

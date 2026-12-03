@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "search_components.html" import pagination, stop_services %}
+{% block title %}{{ t('journey_title') }}{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">03 / DIRECT CONNECTIONS</p><h1>{{ t('journey_h1') }}</h1><p class="lede">{{ t('journey_lede') }}</p></section>
+<div class="section-heading"><p class="micro-label">{{ t('journey_step') }}</p><a class="text-link" href="{{ url_for('journey') }}">{{ t('reset') }} ↗</a></div>
+<form class="panel journey-form" action="{{ url_for('journey') }}" method="get">
+  <div class="journey-fields">
+    <div class="journey-field"><span class="stop-letter" aria-hidden="true">A</span><div class="field grow">
+      {% if from_id and from_name %}<label>{{ t('journey_from') }}</label><strong class="selected-name">{{ from_name }}</strong><span class="hint">{{ t('station_code') }} {{ from_id }}</span><input type="hidden" name="from_id" value="{{ from_id }}"><a class="text-link change-stop" href="{{ url_for('journey',to_id=to_id,to_q=to_q,sort=sort) }}">{{ t('change_stop') }}</a>
+      {% else %}<label for="from_q">{{ t('journey_from_kw') }}</label><input id="from_q" name="from_q" value="{{ from_q }}" placeholder="{{ t('ph_stop') }}" autocomplete="off">{% endif %}
+    </div></div>
+    <span class="journey-connector" aria-hidden="true">→</span>
+    <div class="journey-field"><span class="stop-letter" aria-hidden="true">B</span><div class="field grow">
+      {% if to_id and to_name %}<label>{{ t('journey_to') }}</label><strong class="selected-name">{{ to_name }}</strong><span class="hint">{{ t('station_code') }} {{ to_id }}</span><input type="hidden" name="to_id" value="{{ to_id }}"><a class="text-link change-stop" href="{{ url_for('journey',from_id=from_id,from_q=from_q,sort=sort) }}">{{ t('change_stop') }}</a>
+      {% else %}<label for="to_q">{{ t('journey_to_kw') }}</label><input id="to_q" name="to_q" value="{{ to_q }}" placeholder="{{ t('ph_stop') }}" autocomplete="off">{% endif %}
+    </div></div>
+  </div>
+  {% if from_id and from_name and to_id and to_name %}<div class="journey-options"><a class="btn btn-outline" href="{{ url_for('journey',from_id=to_id,to_id=from_id,sort=sort) }}">⇄ {{ t('swap_stops') }}</a><div class="field"><label for="sort">{{ t('sort_results') }}</label><select id="sort" name="sort">{% for value,key in [('route','sort_route'),('stops','sort_stops'),('fare','sort_fare')] %}<option value="{{ value }}" {% if sort==value %}selected{% endif %}>{{ t(key) }}</option>{% endfor %}</select></div></div>{% else %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+  <div class="journey-form-footer"><a class="text-link" href="{{ url_for('journey',from_id=4001,to_id=4010) }}">{{ t('quick_journey') }} ↗</a><button type="submit" class="btn btn-primary">{% if from_id and to_id %}{{ t('btn_find_direct') }}{% else %}{{ t('btn_pick_stops') }}{% endif %} →</button></div>
+</form>
+{% if message %}<p class="flash" role="status">{{ message }}</p>{% endif %}
+{% for side,candidates,label,pager in [('from',from_candidates,'journey_pick_from',from_pager),('to',to_candidates,'journey_pick_to',to_pager)] %}
+{% if candidates %}<section class="section-block"><h2>{{ t(label) }}</h2><p class="hint">{{ t('candidate_hint') }}</p><div class="candidate-grid">{% for c in candidates %}<article class="candidate-card" data-stop-id="{{ c.stop_id }}"><span class="micro-label">{{ t('station_code') }} {{ c.stop_id }}</span><h3>{{ name(c,'stop_name') }}</h3>{% if lang!='en' %}<p>{{ clean_stop_name(c.stop_name_en) }}</p>{% endif %}{{ stop_services(c,t) }}<a class="btn btn-outline" href="{% if side=='from' %}{{ url_for('journey',from_id=c.stop_id,to_id=to_id,to_q=to_q,sort=sort) }}{% else %}{{ url_for('journey',from_id=from_id,to_id=c.stop_id,from_q=from_q,sort=sort) }}{% endif %}">{{ t(label) }} →</a></article>{% endfor %}</div>{{ pagination(pager,t) }}</section>{% endif %}{% endfor %}
+{% if results %}<section class="section-block"><div class="section-heading"><h2>{{ t('journey_found',n=results|length) }}</h2><span class="micro-label">A → B</span></div><p class="hint">{{ t('fare_notice') }}</p>
+<div class="route-grid">{% for r in results %}<article class="route-card direct-card" data-stop-span="{{ r.stop_span }}" data-fare="{{ r.full_fare if r.full_fare is not none else '' }}" data-route-id="{{ r.route_id }}" data-route-seq="{{ r.route_seq }}"><div class="card-top"><span class="route-badge">{{ r.route_name_en }}</span><span class="op-chip">{{ r.operator_codes }}</span></div><p class="micro-label">{{ t('branch_dir',n=r.route_seq) }} · {{ t('detail_code') }} {{ r.route_id }}</p><h3>{{ name(r,'first_stop_name') }} → {{ name(r,'last_stop_name') }}</h3><div class="trip-metrics"><div><span>{{ t('th_board_seq') }}</span><strong>{{ r.from_stop_seq }}</strong></div><span aria-hidden="true">→</span><div><span>{{ t('th_alight_seq') }}</span><strong>{{ r.to_stop_seq }}</strong></div><div><span>{{ t('th_span') }}</span><strong>{{ r.stop_span }}</strong></div></div><div class="card-meta"><span>{{ t('th_fare') }}</span><strong>{{ format_fare(r.full_fare) }}</strong></div><a class="card-action" href="{{ url_for('route_detail',route_id=r.route_id,seq=r.route_seq) }}">{{ t('btn_open_stops') }} ↗</a></article>{% endfor %}</div></section>{% endif %}
+{% endblock %}

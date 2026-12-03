@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "search_components.html" import pagination, stop_services %}
+{% block title %}{{ t('routes_title') }}{% endblock %}
+{% block content %}
+<section class="page-head"><p class="eyebrow">01 / ROUTE EXPLORER</p><h1>{{ t('routes_h1') }}</h1><p class="lede">{{ t('routes_lede') }}</p></section>
+<form class="panel filter-bar" action="{{ url_for('route_search') }}" method="get">
+  <div class="field grow"><label for="q">{{ t('label_route_no') }}</label><input id="q" name="q" value="{{ q }}" placeholder="{{ t('ph_route') }}" autocomplete="off"></div>
+  <div class="field grow"><label for="operator">{{ t('label_operator_short') }}</label><select id="operator" name="operator"><option value="">{{ t('all_operators') }}</option>{% for op in operators %}<option value="{{ op.operator_code }}" {% if operator==op.operator_code %}selected{% endif %}>{{ op.operator_code }} · {{ op.display_name }}</option>{% endfor %}</select></div>
+  <div class="field grow"><label for="mode">{{ t("search_mode") }}</label><select id="mode" name="mode"><option value="exact" {% if mode=="exact" %}selected{% endif %}>{{ t("match_exact") }}</option><option value="prefix" {% if mode=="prefix" %}selected{% endif %}>{{ t("match_prefix") }}</option></select></div>
+  <button type="submit" class="btn btn-primary">{{ t('btn_search') }} →</button>
+</form>
+{% if message %}<div class="flash" role="status">{{ message }}</div>{% endif %}
+{% if results %}<div class="section-heading results-heading"><p class="result-meta">{{ t('found_routes',n=pager.total) }}</p><span class="micro-label">{{ t('result_label') }}</span></div>
+<div class="route-grid">{% for row in results %}<article class="route-card" data-route-id="{{ row.route_id }}">
+  <div class="card-top"><span class="route-badge">{{ row.route_name_en }}</span><span class="op-chip">{{ row.operator_codes }}</span></div>
+  <div class="endpoints"><p><span class="endpoint-dot" aria-hidden="true"></span>{{ name(row,'start_name') }}</p><p><span class="endpoint-dot final" aria-hidden="true"></span>{{ name(row,'end_name') }}</p></div>
+  <div class="card-meta"><span>{{ t('detail_code') }} {{ row.route_id }}</span><span>{{ t('th_fare') }} <strong>{{ format_fare(row.full_fare) }}</strong></span></div>
+  <a class="card-action" href="{{ url_for('route_detail',route_id=row.route_id) }}">{{ t('btn_view_stops') }} <span aria-hidden="true">↗</span></a>
+</article>{% endfor %}</div>
+{% elif not searched %}<section class="empty-state"><span class="empty-symbol" aria-hidden="true">↗</span><h2>{{ t('search_ready') }}</h2><p>{{ t('route_ready') }}</p><a class="btn btn-outline" href="{{ url_for('route_search',q='1',operator='KMB') }}">{{ t('quick_kmb1') }} →</a></section>{% endif %}
+{% if q and mode=='exact' %}<p class="search-alternative"><a class="text-link" href="{{ url_for('route_search',q=q,operator=operator,mode='prefix') }}">{{ t('prefix_hint',q=q) }} →</a></p>{% endif %}
+{{ pagination(pager,t) }}
+{% endblock %}

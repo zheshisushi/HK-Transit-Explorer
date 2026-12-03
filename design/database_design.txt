@@ -1,0 +1,133 @@
+HK Transit Explorer 数据库设计
+日期：2026-11-26
+关系模式、字段语义、数据处理规则与查询接口。
+
+一、范围和数据依据
+输入文件实际为 XLSX；当前项目包含 COMPANY_CODE、ROUTE、STOP、RSTOP 四份源表，不包含 FARE。源文件第 4 行是字段名，第 5 行开始为记录。
+源表行数：COMPANY_CODE 14，ROUTE 1607，STOP 4484，RSTOP 55852。
+路线类型及站点类型均为 1。全部路线有站序，全部站点被引用。
+本快照保留全部 1607 条路线及其关联站点；这是针对当前文件的范围，不能将类型 1 作为所有未来数据集的通用解释。
+公司表提取被路线引用的独立运营商，排除未引用的 GMB、FERRY、PTRAM、TRAM；联营字典行保存在原始副本和清洗记录，不作为独立运营商。
+首版使用 ROUTE.FULL_FARE；FARE 未包含在当前交付中，暂不建分段票价业务表。
+
+二、命名和约定
+数据库表使用 Operator、Route、Stop、RouteStop、RouteOperator；字段使用小写 snake_case。
+INTEGER 存路线 ID、站点 ID、分支序号和站序；路线号及运营商代码用 TEXT。
+日期保留源文本，不假定 YYYY/M/D 已是 SQLite 标准日期。
+票价使用 REAL（港币元），缺失为 NULL，显示保留两位小数；不做浮点相等比较。若未来增加财务计算，再统一迁移为整数分。
+空字符串按字段语义转为 NULL，主键和必要名称不得为空；未修改的原始工作簿副本用于追溯。
+主键字段显式 NOT NULL；外键必须在每个数据库连接中开启。
+
+三、字段字典
+PK=主键，FK=外键。除标注 NULL 的字段外均为 NOT NULL。
+
+Operator（运营商）
+operator_code TEXT PK                 <- COMPANY_CODE.COMPANY_CODE 的独立代码
+name_tc TEXT                         <- COMPANY_NAMEC
+name_sc TEXT                         <- COMPANY_NAMES
+name_en TEXT                         <- COMPANY_NAMEE
+description TEXT NULL               <- DESCRIPTION
+预期 8 行：CTB、KMB、LWB、NLB、PI、DB、XB、LRTFeeder。
+保留源字段语义：COMPANY_NAMEE 实际可能是缩写，英文全称可能在 DESCRIPTION，不互相覆盖。
+
+Route（路线）
+route_id INTEGER PK                  <- ROUTE_ID
+source_company_code TEXT             <- 原始 COMPANY_CODE，追溯字段，不用它关联 Operator
+route_name_tc TEXT                   <- ROUTE_NAMEC
+route_name_sc TEXT                   <- ROUTE_NAMES
+route_name_en TEXT                   <- ROUTE_NAMEE
+route_type INTEGER                   <- ROUTE_TYPE
+service_mode TEXT NULL               <- SERVICE_MODE
+special_type INTEGER NULL            <- SPECIAL_TYPE
+journey_time INTEGER NULL            <- JOURNEY_TIME，不擅自假定单位
+start_name_tc TEXT                    <- LOC_START_NAMEC
+start_name_sc TEXT                    <- LOC_START_NAMES
+start_name_en TEXT                    <- LOC_START_NAMEE
+end_name_tc TEXT                      <- LOC_END_NAMEC
+end_name_sc TEXT                      <- LOC_END_NAMES
+end_name_en TEXT                      <- LOC_END_NAMEE
+full_fare REAL NULL                  <- FULL_FARE，CHECK(full_fare >= 0)
+hyperlink_tc TEXT NULL                <- HYPERLINK_C
+hyperlink_sc TEXT NULL                <- HYPERLINK_S
+hyperlink_en TEXT NULL                <- HYPERLINK_E
+last_update_date TEXT NULL            <- LAST_UPDATE_DATE
+DISTRICT 当前全部为空，首版不建此列，清洗记录注明，原始数据保留。
+预期 1607 行。路线名称不唯一，不能作为路线主键。
+
+Stop（站点）
+stop_id INTEGER PK                   <- STOP_ID
+stop_type INTEGER                    <- STOP_TYPE
+x REAL NULL                          <- X
+y REAL NULL                         <- Y
+last_update_date TEXT NULL            <- LAST_UPDATE_DATE
+STOP_CODE 当前全部为空，首版不建此列，清洗记录注明。
+坐标按源值保存；未核实坐标系前不当作经纬度使用。
+预期 4484 行。Stop 不强行指定唯一站名。
+
+RouteStop（某路线某分支的某个站序记录）
+route_id INTEGER PK组成/FK -> Route(route_id)
+route_seq INTEGER PK组成             <- ROUTE_SEQ，CHECK(route_seq > 0)
+stop_seq INTEGER PK组成              <- STOP_SEQ，CHECK(stop_seq > 0)
+stop_id INTEGER FK -> Stop(stop_id)
+stop_pick_drop INTEGER NULL           <- STOP_PICK_DROP
+stop_name_tc TEXT                    <- STOP_NAMEC
+stop_name_sc TEXT                    <- STOP_NAMES
+stop_name_en TEXT                    <- STOP_NAMEE
+last_update_date TEXT NULL            <- LAST_UPDATE_DATE
+PRIMARY KEY(route_id, route_seq, stop_seq)
+外键删除默认 RESTRICT，不自动级联删除业务数据。
+预期 55852 行。相同站点可能在同一分支出现多次，不能给 (route_id, route_seq, stop_id) 加唯一约束。
+现有 route_seq 只有 1 和 2，但不固定标注去程/回程；按实际分支站序和首末站提供显示标签。
+
+RouteOperator（路线与独立运营商的关联）
+route_id INTEGER PK组成/FK -> Route(route_id)
+operator_code TEXT PK组成/FK -> Operator(operator_code)
+PRIMARY KEY(route_id, operator_code)
+将 KMB+CTB 拆成 KMB、CTB；LWB+CTB 拆成 LWB、CTB，使用显式分隔规则和字典核验。
+126 条 KMB+CTB、3 条 LWB+CTB；其他路线各对应一个运营商。
+预期 1736 行：1607 + 126 + 3。
+统计时联营路线可计入每个运营商；因此各公司路线数相加可能大于总路线数。
+
+四、关系与规范化说明
+Route 1:N RouteStop，Stop 1:N RouteStop。
+Route N:M Operator，由 RouteOperator 拆为两个 1:N 关系。
+Operator 的非键字段由 operator_code 决定；Route 的非键字段由 route_id 决定；Stop 的非键字段由 stop_id 决定。
+RouteOperator 只有复合键，不复制公司名称。
+RouteStop 的记录粒度为 (route_id, route_seq, stop_seq)，站点及路线显示名称保留在此粒度。
+实测 2152 个 stop_id 对应多个三语名称组合，故当前不成立 stop_id -> 唯一站名；不能把原始名称简单挪到 Stop 并覆盖。
+以上是面向当前业务语义的规范化设计；单个快照的唯一性不能证明所有未来数据的函数依赖。
+Route.source_company_code 是刻意保留的溯源值；公司筛选及统计只使用 RouteOperator，不以 '+' 字符串判断归属。
+
+五、站名搜索和显示
+路线详情显示当前 RouteStop 的站名，按 stop_seq 数值排序。
+普通视图 StopName：SELECT DISTINCT stop_id, stop_name_tc, stop_name_sc, stop_name_en FROM RouteStop。
+该视图由源记录推导，不增加需要独立维护的名称表。
+名称搜索可以匹配任意版本；候选结果按 stop_id 分组。展示名称应使用明确且稳定的代表名策略，并允许显示别名，不能按名称合并不同 stop_id。
+同一 stop_id 的站点反查，使用 DISTINCT route_id, route_seq 去重；不同分支分别保留。
+包含 /<br> 的名称保留源值，网页展示时作为文本安全处理或转为分隔文字，不直接信任为 HTML。
+
+六、索引与查询约定
+复合主键 RouteStop(route_id, route_seq, stop_seq) 支持路线分支查询和站序排序。
+已建立的显式索引：
+- RouteStop(stop_id)：站点反查，并用于索引对比实验。
+- Route(route_name_en)：路线号精确查询。
+- RouteOperator(operator_code, route_id)：公司筛选、统计。
+索引效果通过 EXPLAIN QUERY PLAN 与相同数据副本上的实测验证，详见 docs/EVALUATION.md。
+站名 LIKE '%关键词%' 可能扫描，不能声称普通 B-tree 可优化任意子串匹配。
+后端使用绑定参数；默认使用 route_name_en 作为路线号展示与查询字段，其余语言原值保留。
+分支标签来自每个分支实际首末站；路线表起终点不保证描述每个分支。
+
+七、查询结果接口
+路线列表：route_id、route_name_en、运营商代码集合、start_name_tc、end_name_tc。
+路线详情：route_id、route_seq、stop_seq、stop_id、stop_name_tc、full_fare。
+站名候选：stop_id、代表名称、可选别名和坐标；同名不同 ID 分别列出。
+站点反查：按 (route_id, route_seq) 唯一的路线及分支信息。
+统计：每个独立 operator_code 的 COUNT(DISTINCT route_id) 和 COUNT(DISTINCT stop_id)。
+
+八、数据验证
+建表和导入分别由 schema.sql 与 import_data.py 实现；清洗规则及行数见 design/import_report.json，查询验证见 tests/query_validation.json。
+预期核心行数：Operator 8、Route 1607、Stop 4484、RouteStop 55852、RouteOperator 1736；以导入后的实际校验为准。
+运行 PRAGMA foreign_key_check，预期零行；运行 PRAGMA integrity_check，预期 ok。
+查询样例：KMB 的 route_id=1001、route_name_en='1'、route_seq=1，前两站 stop_id=4001 竹園邨總站、4002 天虹小學，full_fare=6.7。
+验证路线搜索、同号多结果、分支选择、站序数值排序、站名别名搜索、按站点 ID 反查与去重。
+尚未对 FARE 的外键及上下车站序关联作全量检查；它不进入首版数据库。

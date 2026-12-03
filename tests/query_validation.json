@@ -1,0 +1,409 @@
+{
+  "scope": "Database SQL verification only, not browser/Flask acceptance or index benchmark.",
+  "passed": 32,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "正常路线号及同号多条",
+      "status": "PASS",
+      "evidence": {
+        "route_number": "1",
+        "route_ids": [
+          1001,
+          1480,
+          1723,
+          8567,
+          8568,
+          8569,
+          8570,
+          1000326
+        ]
+      }
+    },
+    {
+      "case": "去除输入两端空格并按运营商筛选",
+      "status": "PASS",
+      "evidence": [
+        {
+          "route_id": 1001,
+          "route_name_en": "1",
+          "start_name_tc": "竹園邨",
+          "start_name_sc": "竹园邨",
+          "start_name_en": "CHUK YUEN ESTATE",
+          "end_name_tc": "尖沙咀碼頭",
+          "end_name_sc": "尖沙咀码头",
+          "end_name_en": "STAR FERRY",
+          "full_fare": 6.7,
+          "operator_codes": "KMB"
+        }
+      ]
+    },
+    {
+      "case": "联营路线可由 KMB 筛选",
+      "status": "PASS",
+      "evidence": {
+        "sample_joint_route": 1006,
+        "matching_ids": [
+          1006,
+          8631
+        ]
+      }
+    },
+    {
+      "case": "联营路线可由 CTB 筛选",
+      "status": "PASS",
+      "evidence": {
+        "sample_joint_route": 1006,
+        "matching_ids": [
+          1006,
+          8631
+        ]
+      }
+    },
+    {
+      "case": "空输入/未知路线/特殊字符输入",
+      "status": "PASS",
+      "evidence": {
+        "input": "",
+        "returned": 0
+      }
+    },
+    {
+      "case": "空输入/未知路线/特殊字符输入",
+      "status": "PASS",
+      "evidence": {
+        "input": "   ",
+        "returned": 0
+      }
+    },
+    {
+      "case": "空输入/未知路线/特殊字符输入",
+      "status": "PASS",
+      "evidence": {
+        "input": "NO_SUCH_ROUTE_987654",
+        "returned": 0
+      }
+    },
+    {
+      "case": "空输入/未知路线/特殊字符输入",
+      "status": "PASS",
+      "evidence": {
+        "input": "1' OR 1=1 --",
+        "returned": 0
+      }
+    },
+    {
+      "case": "路线详情及全程票价",
+      "status": "PASS",
+      "evidence": {
+        "route_id": 1001,
+        "full_fare": 6.7
+      }
+    },
+    {
+      "case": "分支列表及实际首末站",
+      "status": "PASS",
+      "evidence": [
+        {
+          "route_seq": 1,
+          "stop_count": 25,
+          "first_stop_name_tc": "竹園邨總站",
+          "first_stop_name_sc": "竹园邨总站",
+          "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+          "last_stop_name_tc": "尖沙咀碼頭,海港城",
+          "last_stop_name_sc": "尖沙咀码头,海港城",
+          "last_stop_name_en": "STAR FERRY, HARBOUR CITY"
+        },
+        {
+          "route_seq": 2,
+          "stop_count": 25,
+          "first_stop_name_tc": "尖沙咀碼頭,海港城",
+          "first_stop_name_sc": "尖沙咀码头,海港城",
+          "first_stop_name_en": "STAR FERRY, HARBOUR CITY",
+          "last_stop_name_tc": "竹園邨總站",
+          "last_stop_name_sc": "竹园邨总站",
+          "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+        }
+      ]
+    },
+    {
+      "case": "全量路线分支站序、站名和票价对照原表",
+      "status": "PASS",
+      "evidence": {
+        "branches_checked": 2349,
+        "rows_checked": 55852
+      }
+    },
+    {
+      "case": "站点反查及重复途经去重",
+      "status": "PASS",
+      "evidence": {
+        "stop_id": 4001,
+        "unique_route_branches": 10
+      }
+    },
+    {
+      "case": "站点反查及重复途经去重",
+      "status": "PASS",
+      "evidence": {
+        "stop_id": 1074,
+        "unique_route_branches": 6
+      }
+    },
+    {
+      "case": "站名别名原样保留",
+      "status": "PASS",
+      "evidence": [
+        {
+          "stop_id": 4001,
+          "stop_name_tc": "竹園邨",
+          "stop_name_sc": "竹园邨",
+          "stop_name_en": "Chuk Yuen Estate"
+        },
+        {
+          "stop_id": 4001,
+          "stop_name_tc": "竹園邨總站",
+          "stop_name_sc": "竹园邨总站",
+          "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+        },
+        {
+          "stop_id": 4001,
+          "stop_name_tc": "竹園邨總站/<br>竹園邨",
+          "stop_name_sc": "竹园邨总站/<br>竹园邨",
+          "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS/<br>Chuk Yuen Estate"
+        }
+      ]
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "竹園邨",
+        "candidate_ids": [
+          4001,
+          10000181
+        ]
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "浸信會天虹小學",
+        "candidate_ids": [
+          793,
+          4002
+        ]
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "CHUK YUEN",
+        "candidate_ids": [
+          793,
+          1014,
+          4001,
+          4002,
+          6739,
+          6740,
+          10257,
+          12572,
+          12581,
+          12997,
+          13283,
+          13287,
+          10000181,
+          10000362
+        ]
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "竹园邨",
+        "candidate_ids": [
+          4001,
+          10000181
+        ]
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "DHL 中亞區樞紐中心",
+        "candidate_ids": [
+          12799,
+          12800
+        ]
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "",
+        "candidate_ids": []
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "  ",
+        "candidate_ids": []
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "%",
+        "candidate_ids": []
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "_",
+        "candidate_ids": []
+      }
+    },
+    {
+      "case": "站名候选按 ID 去重并匹配任意语言别名",
+      "status": "PASS",
+      "evidence": {
+        "keyword": "' OR 1=1 --",
+        "candidate_ids": []
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "route_detail",
+        "params": {
+          "route_id": -1
+        }
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "route_branches",
+        "params": {
+          "route_id": -1
+        }
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "route_stops",
+        "params": {
+          "route_id": 1001,
+          "route_seq": 999
+        }
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "stop_detail",
+        "params": {
+          "stop_id": -1
+        }
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "stop_aliases",
+        "params": {
+          "stop_id": -1
+        }
+      }
+    },
+    {
+      "case": "无效路线/分支/站点返回空结果",
+      "status": "PASS",
+      "evidence": {
+        "query": "stop_routes",
+        "params": {
+          "stop_id": -1
+        }
+      }
+    },
+    {
+      "case": "运营商统计与原始数据独立计数一致",
+      "status": "PASS",
+      "evidence": [
+        {
+          "operator_code": "CTB",
+          "name_tc": "城巴",
+          "route_count": 604,
+          "stop_count": 2615
+        },
+        {
+          "operator_code": "DB",
+          "name_tc": "愉景灣巴士",
+          "route_count": 12,
+          "stop_count": 43
+        },
+        {
+          "operator_code": "KMB",
+          "name_tc": "九巴",
+          "route_count": 911,
+          "stop_count": 3508
+        },
+        {
+          "operator_code": "LRTFeeder",
+          "name_tc": "港鐵巴士",
+          "route_count": 32,
+          "stop_count": 326
+        },
+        {
+          "operator_code": "LWB",
+          "name_tc": "龍運巴士",
+          "route_count": 92,
+          "stop_count": 760
+        },
+        {
+          "operator_code": "NLB",
+          "name_tc": "新大嶼山巴士",
+          "route_count": 60,
+          "stop_count": 269
+        },
+        {
+          "operator_code": "PI",
+          "name_tc": "馬灣巴士",
+          "route_count": 9,
+          "stop_count": 25
+        },
+        {
+          "operator_code": "XB",
+          "name_tc": "落馬洲/皇崗過境巴士",
+          "route_count": 16,
+          "stop_count": 29
+        }
+      ]
+    },
+    {
+      "case": "缺失票价模拟（仅内存副本）",
+      "status": "PASS",
+      "evidence": {
+        "source_has_missing_fares": false,
+        "simulation": "memory copy only",
+        "result": "NULL preserved; display message remains a webpage responsibility"
+      }
+    }
+  ]
+}

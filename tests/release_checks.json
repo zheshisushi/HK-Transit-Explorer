@@ -1,0 +1,41 @@
+{
+  "table_comparison": {
+    "Operator": {
+      "rows": 8,
+      "identical": true
+    },
+    "Route": {
+      "rows": 1607,
+      "identical": true
+    },
+    "Stop": {
+      "rows": 4484,
+      "identical": true
+    },
+    "RouteStop": {
+      "rows": 55852,
+      "identical": true
+    },
+    "RouteOperator": {
+      "rows": 1736,
+      "identical": true
+    }
+  },
+  "rebuilt_pages": {
+    "/": 200,
+    "/routes?q=1&operator=KMB": 200,
+    "/routes/1001?seq=1": 200,
+    "/routes/1001?seq=2": 200,
+    "/stops?q=Central": 200,
+    "/stops/4001": 200,
+    "/journey?from_id=4001&to_id=4010": 200,
+    "/stats": 200
+  },
+  "direct_source_comparison": {
+    "pairs": 82,
+    "all_passed": true,
+    "method": "Python enumeration of original RSTOP visits, including reversed endpoints; no production JOIN reused."
+  },
+  "integrity_check": "ok",
+  "foreign_key_violations": []
+}

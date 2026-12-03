@@ -1,0 +1,71 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "total": 12,
+  "checks": [
+    {
+      "case": "路线搜索：路线号 1 返回多条",
+      "status": "PASS",
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "case": "路线搜索：KMB 筛选只剩九巴 1",
+      "status": "PASS",
+      "evidence": {
+        "has_kmb": true
+      }
+    },
+    {
+      "case": "路线搜索：空输入提示",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "路线详情：1001 方向1 前两站与票价",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "路线详情：方向切换",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "路线详情：无效 ID",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "站点搜索：竹園邨有多个候选",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "站点反查：4001 含路线 1001 且约 10 组",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "统计页：运营商与热门站点",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "直达查询：4001→4010 含九巴 1",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "直达查询：同一站点提示",
+      "status": "PASS",
+      "evidence": null
+    },
+    {
+      "case": "语言切换：英文首页",
+      "status": "PASS",
+      "evidence": null
+    }
+  ]
+}

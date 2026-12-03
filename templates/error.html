@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<section class="empty-state"><p class="eyebrow">404 / PAGE NOT FOUND</p><h1>{{ t('page_missing') }}</h1><a class="btn btn-primary" href="{{ url_for('index') }}">{{ t('home_back') }} →</a></section>{% endblock %}

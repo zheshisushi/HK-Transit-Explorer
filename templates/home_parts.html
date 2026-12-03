@@ -1,0 +1,34 @@
+{% macro route_form(operators,t) %}
+<section class="home-route-form panel" id="route-search" aria-label="{{ t('home_route_h2') }}">
+  <span class="micro-label">01 / {{ t('nav_routes') }}</span><h2>{{ t('home_route_h2') }}</h2>
+  <form action="{{ url_for('route_search') }}" method="get" class="search-panel">
+    <div class="field"><label for="route-q">{{ t('label_route_no') }}</label><input id="route-q" name="q" placeholder="{{ t('ph_route') }}" required></div>
+    <div class="field"><label for="route-operator">{{ t('label_operator') }}</label><select id="route-operator" name="operator"><option value="">{{ t('all_operators') }}</option>{% for op in operators %}<option value="{{ op.operator_code }}">{{ op.operator_code }} · {{ op.display_name }}</option>{% endfor %}</select></div>
+    <button class="btn btn-primary" type="submit">{{ t('btn_search_route') }} →</button>
+  </form><p class="hint example-links">{{ t('example') }} <a href="{{ url_for('route_search',q='1',operator='KMB') }}">KMB 1 ↗</a><a href="{{ url_for('route_search',q='11C') }}">11C ↗</a></p>
+</section>
+{% endmacro %}
+
+{% macro map_view(network,t,spectrum=false) %}
+<figure class="home-map">
+  <div class="network-heading"><span class="micro-label">{{ t('network_label') }}</span><span class="data-badge">{{ t('snapshot') }} / 24.09.2026</span></div>
+  {% if network.count %}<svg viewBox="0 0 760 420" role="img" aria-labelledby="map-title map-desc">
+    <title id="map-title">{{ t('network_count',n=network.count) }}</title><desc id="map-desc">{{ t('network_note') }}</desc>
+    {% if spectrum %}<defs><linearGradient id="map-spectrum"><stop stop-color="#d65620"/><stop offset=".28" stop-color="#9f7aee"/><stop offset=".5" stop-color="#4575cd"/><stop offset=".75" stop-color="#167e6c"/><stop offset="1" stop-color="#af8b23"/></linearGradient></defs>{% endif %}
+    <path d="{{ network.path }}" fill="none" stroke="{{ 'url(#map-spectrum)' if spectrum else 'currentColor' }}" stroke-width="3.2" stroke-linecap="round"/>
+  </svg>{% else %}<p>{{ t('network_empty') }}</p>{% endif %}
+  <figcaption><strong>{{ t('network_caption') }}</strong>{{ t('network_note') }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro metrics(totals,t) %}
+<section class="home-metrics" aria-label="{{ t('overview') }}">{% for table,label in [('Route','stat_total_routes'),('Stop','stat_total_stops'),('Operator','operator_count')] %}<div><strong>{{ '{:,}'.format(totals[table]) }}</strong><span>{{ t(label) }}</span></div>{% endfor %}</section>
+{% endmacro %}
+
+{% macro tools(t,totals) %}
+<section class="home-tools"><div class="section-heading"><div><p class="eyebrow">{{ t('explore_label') }}</p><h2>{{ t('explore_title') }}</h2></div><span class="micro-label">HONG KONG / 2026</span></div><div class="feature-grid">
+  <article class="feature-card"><span class="feature-index">02 / STOPS</span><h3>{{ t('home_stop_h2') }}</h3><p>{{ t('stop_intro') }}</p><form action="{{ url_for('stop_search') }}" method="get"><label class="sr-only" for="stop-q">{{ t('label_stop_kw') }}</label><div class="inline-search"><input id="stop-q" name="q" placeholder="{{ t('ph_stop') }}" required><button class="icon-btn" type="submit" aria-label="{{ t('btn_search_stop') }}">→</button></div></form><a class="text-link" href="{{ url_for('stop_detail',stop_id=4001) }}">{{ t('quick_4001') }} ↗</a></article>
+  <a class="feature-card feature-link" href="{{ url_for('journey') }}"><span class="feature-index">03 / CONNECTIONS</span><div class="connection-symbol" aria-hidden="true"><span>A</span><i></i><span>B</span></div><h3>{{ t('nav_journey') }}</h3><p>{{ t('journey_intro') }}</p><span class="text-link">{{ t('btn_find_direct') }} ↗</span></a>
+  <a class="feature-card feature-link" href="{{ url_for('stats') }}"><span class="feature-index">04 / NETWORK</span><strong class="feature-number">{{ totals.Operator }}<span>{{ t('operator_count') }}</span></strong><h3>{{ t('nav_stats') }}</h3><p>{{ t('stats_intro') }}</p><span class="text-link">{{ t('view_network') }} ↗</span></a>
+</div></section>
+{% endmacro %}

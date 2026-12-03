@@ -1,0 +1,41 @@
+erDiagram
+    direction LR
+    Operator ||--o{ RouteOperator : operates
+    Route ||--o{ RouteOperator : has_operator_links
+    Route ||--o{ RouteStop : has_ordered_stops
+    Stop ||--o{ RouteStop : appears_in
+
+    Operator {
+        TEXT operator_code PK
+        TEXT name_tc
+        TEXT name_sc
+        TEXT name_en
+    }
+    RouteOperator {
+        INTEGER route_id PK,FK
+        TEXT operator_code PK,FK
+    }
+    Route {
+        INTEGER route_id PK
+        TEXT source_company_code "original code for traceability"
+        TEXT route_name_en "route number; not unique"
+        INTEGER route_type
+        TEXT start_name_tc
+        TEXT end_name_tc
+        REAL full_fare "HKD; nullable"
+    }
+    RouteStop {
+        INTEGER route_id PK,FK
+        INTEGER route_seq PK "branch identifier"
+        INTEGER stop_seq PK "numeric stop order"
+        INTEGER stop_id FK
+        TEXT stop_name_tc
+        TEXT stop_name_sc
+        TEXT stop_name_en
+    }
+    Stop {
+        INTEGER stop_id PK
+        INTEGER stop_type
+        REAL x "source coordinate"
+        REAL y "source coordinate"
+    }

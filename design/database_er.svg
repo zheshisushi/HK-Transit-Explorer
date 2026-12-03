@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1160" viewBox="0 0 1800 1160">
+<rect width="1800" height="1160" fill="#f4f7fb"/>
+<text x="70" y="69.44" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#243448">HK Transit Explorer</text>
+<text x="70" y="107.36" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#62758a">Relational ER diagram | Five core tables | SQLite</text>
+<polyline points="550,242 650,242" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="560,232 560,252" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="570,232 570,252" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="650,252 631,242 650,232" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="618" cy="242" r="7" fill="#f4f7fb" stroke="#62758a" stroke-width="3"/>
+<text x="563" y="219.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#243448">1 : N</text>
+<polyline points="1140,270 1240,270" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1140,260 1159,270 1140,280" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1172" cy="270" r="7" fill="#f4f7fb" stroke="#62758a" stroke-width="3"/>
+<polyline points="1230,280 1230,260" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1220,280 1220,260" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<text x="1153" y="245.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#243448">N : 1</text>
+<polyline points="310,556 310,766 650,766" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="320,566 300,566" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="320,576 300,576" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="650,776 631,766 650,756" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="618" cy="766" r="7" fill="#f4f7fb" stroke="#62758a" stroke-width="3"/>
+<text x="335" y="725.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#62758a">ordered stops</text>
+<polyline points="1140,800 1240,800" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1140,790 1159,800 1140,810" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1172" cy="800" r="7" fill="#f4f7fb" stroke="#62758a" stroke-width="3"/>
+<polyline points="1230,810 1230,790" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1220,810 1220,790" fill="none" stroke="#62758a" stroke-width="3" stroke-linejoin="round"/>
+<text x="1153" y="775.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#243448">N : 1</text>
+<rect x="70" y="166" width="480" height="390" rx="12" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+<rect x="70" y="166" width="480" height="56" rx="10" fill="#2656a7"/>
+<text x="90" y="203.88" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Route</text>
+<text x="90" y="252.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">One record per route ID</text>
+<rect x="71" y="270" width="478" height="38" rx="0" fill="#f7f9fc"/>
+<text x="86" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK</text>
+<text x="170" y="291.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_id</text>
+<text x="456" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<text x="170" y="331.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">source_company_code</text>
+<text x="456" y="329.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="71" y="350" width="478" height="38" rx="0" fill="#f7f9fc"/>
+<text x="170" y="371.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_name_en</text>
+<text x="456" y="369.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<text x="170" y="411.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_type</text>
+<text x="456" y="409.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<rect x="71" y="430" width="478" height="38" rx="0" fill="#f7f9fc"/>
+<text x="170" y="451.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">start_name_tc</text>
+<text x="456" y="449.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<text x="170" y="491.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">end_name_tc</text>
+<text x="456" y="489.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="71" y="510" width="478" height="38" rx="0" fill="#f7f9fc"/>
+<text x="170" y="531.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">full_fare</text>
+<text x="456" y="529.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">REAL</text>
+<rect x="650" y="166" width="490" height="190" rx="12" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+<rect x="650" y="166" width="490" height="56" rx="10" fill="#14736b"/>
+<text x="670" y="203.88" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">RouteOperator</text>
+<text x="670" y="252.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">Composite PK: route_id + operator_code</text>
+<rect x="651" y="270" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="666" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK/FK</text>
+<text x="750" y="291.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_id</text>
+<text x="1046" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<text x="666" y="329.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK/FK</text>
+<text x="750" y="331.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">operator_code</text>
+<text x="1046" y="329.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="1240" y="166" width="490" height="270" rx="12" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+<rect x="1240" y="166" width="490" height="56" rx="10" fill="#2656a7"/>
+<text x="1260" y="203.88" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Operator</text>
+<text x="1260" y="252.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">One record per independent operator</text>
+<rect x="1241" y="270" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="1256" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK</text>
+<text x="1340" y="291.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">operator_code</text>
+<text x="1636" y="289.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<text x="1340" y="331.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">name_tc</text>
+<text x="1636" y="329.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="1241" y="350" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="1340" y="371.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">name_sc</text>
+<text x="1636" y="369.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<text x="1340" y="411.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">name_en</text>
+<text x="1636" y="409.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="650" y="620" width="490" height="390" rx="12" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+<rect x="650" y="620" width="490" height="56" rx="10" fill="#14736b"/>
+<text x="670" y="657.88" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">RouteStop</text>
+<text x="670" y="706.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">Composite PK: route_id + route_seq + stop_seq</text>
+<rect x="651" y="724" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="666" y="743.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK/FK</text>
+<text x="750" y="745.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_id</text>
+<text x="1046" y="743.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<text x="666" y="783.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK</text>
+<text x="750" y="785.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">route_seq</text>
+<text x="1046" y="783.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<rect x="651" y="804" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="666" y="823.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK</text>
+<text x="750" y="825.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_seq</text>
+<text x="1046" y="823.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<text x="666" y="863.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">FK</text>
+<text x="750" y="865.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_id</text>
+<text x="1046" y="863.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<rect x="651" y="884" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="750" y="905.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_name_tc</text>
+<text x="1046" y="903.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<text x="750" y="945.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_name_sc</text>
+<text x="1046" y="943.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="651" y="964" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="750" y="985.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_name_en</text>
+<text x="1046" y="983.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">TEXT</text>
+<rect x="1240" y="660" width="490" height="270" rx="12" fill="#ffffff" stroke="#d7e0eb" stroke-width="2"/>
+<rect x="1240" y="660" width="490" height="56" rx="10" fill="#2656a7"/>
+<text x="1260" y="697.88" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff">Stop</text>
+<text x="1260" y="746.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">One record per physical stop ID</text>
+<rect x="1241" y="764" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="1256" y="783.84" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#14736b">PK</text>
+<text x="1340" y="785.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_id</text>
+<text x="1636" y="783.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<text x="1340" y="825.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">stop_type</text>
+<text x="1636" y="823.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">INTEGER</text>
+<rect x="1241" y="844" width="488" height="38" rx="0" fill="#f7f9fc"/>
+<text x="1340" y="865.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">x</text>
+<text x="1636" y="863.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">REAL</text>
+<text x="1340" y="905.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#243448">y</text>
+<text x="1636" y="903.84" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#62758a">REAL</text>
+<text x="70" y="1044.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#43556b">PK = primary key    FK = foreign key    || = exactly one    circle + crow foot = zero or many</text>
+<text x="70" y="1081.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#43556b">Joint operators use RouteOperator. Branch IDs do not imply outbound / inbound. Names stay on RouteStop.</text>
+<text x="70" y="1118.6" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#62758a">Selected attributes shown. Full columns and constraints: schema.sql. No database structure changed.</text>
+</svg>

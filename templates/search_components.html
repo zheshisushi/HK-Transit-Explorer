@@ -1,0 +1,14 @@
+{% macro pagination(pager, t) %}
+{% if pager.total %}<nav class="pagination" aria-label="{{ t('pagination') }}">
+  <span class="hint">{{ t('page_range',start=pager.start,end=pager.end,total=pager.total) }} · {{ t('page_number',page=pager.page,pages=pager.pages) }}</span>
+  {% if pager.previous %}<a class="btn btn-small" rel="prev" href="{{ pager.previous }}">← {{ t('previous_page') }}</a>{% endif %}
+  {% if pager.next %}<a class="btn btn-small" rel="next" href="{{ pager.next }}">{{ t('next_page') }} →</a>{% endif %}
+</nav>{% endif %}
+{% endmacro %}
+
+{% macro stop_services(stop, t) %}
+<div class="candidate-services">
+  <p class="hint">{{ t('serving_routes',n=stop.route_count) }} · {{ stop.operators }}</p>
+  <div class="route-chips">{% for number in stop.route_numbers %}<span class="data-badge">{{ number }}</span>{% endfor %}{% if stop.more_numbers %}<span class="hint">+{{ stop.more_numbers }}</span>{% endif %}</div>
+</div>
+{% endmacro %}

@@ -1,0 +1,413 @@
+{
+  "route_search_1": [
+    {
+      "route_id": 1001,
+      "route_name_en": "1",
+      "start_name_tc": "竹園邨",
+      "start_name_sc": "竹园邨",
+      "start_name_en": "CHUK YUEN ESTATE",
+      "end_name_tc": "尖沙咀碼頭",
+      "end_name_sc": "尖沙咀码头",
+      "end_name_en": "STAR FERRY",
+      "full_fare": 6.7,
+      "operator_codes": "KMB"
+    },
+    {
+      "route_id": 1480,
+      "route_name_en": "1",
+      "start_name_tc": "中環 (港澳碼頭)",
+      "start_name_sc": "中环 (港澳码头)",
+      "start_name_en": "Central (Macao Ferry)",
+      "end_name_tc": "跑馬地(上)",
+      "end_name_sc": "跑马地(上)",
+      "end_name_en": "Happy Valley (Upper)",
+      "full_fare": 4.8,
+      "operator_codes": "CTB"
+    },
+    {
+      "route_id": 1723,
+      "route_name_en": "1",
+      "start_name_tc": "梅窩碼頭",
+      "start_name_sc": "梅窝码头",
+      "start_name_en": "Mui Wo Ferry Pier",
+      "end_name_tc": "大澳",
+      "end_name_sc": "大澳",
+      "end_name_en": "Tai O",
+      "full_fare": 21.4,
+      "operator_codes": "NLB"
+    },
+    {
+      "route_id": 8567,
+      "route_name_en": "1",
+      "start_name_tc": "梅窩碼頭",
+      "start_name_sc": "梅窝码头",
+      "start_name_en": "Mui Wo Ferry Pier",
+      "end_name_tc": "大澳(經沙咀懲教所)",
+      "end_name_sc": "大澳(经沙咀惩教所)",
+      "end_name_en": "Tai O (via Sha Tsui Correctional Institution)",
+      "full_fare": 21.4,
+      "operator_codes": "NLB"
+    },
+    {
+      "route_id": 8568,
+      "route_name_en": "1",
+      "start_name_tc": "梅窩碼頭",
+      "start_name_sc": "梅窝码头",
+      "start_name_en": "Mui Wo Ferry Pier",
+      "end_name_tc": "大澳(經梅窩舊墟)",
+      "end_name_sc": "大澳(经梅窝旧墟)",
+      "end_name_en": "Tai O (via Mui Wo Old Town)",
+      "full_fare": 21.4,
+      "operator_codes": "NLB"
+    },
+    {
+      "route_id": 8569,
+      "route_name_en": "1",
+      "start_name_tc": "梅窩碼頭",
+      "start_name_sc": "梅窝码头",
+      "start_name_en": "Mui Wo Ferry Pier",
+      "end_name_tc": "大澳(經沙咀懲教所及梅窩舊墟)",
+      "end_name_sc": "大澳(经沙咀惩教所及梅窝旧墟)",
+      "end_name_en": "Tai O (via Sha Tsui Correctional Institution and Mui Wo Old Town)",
+      "full_fare": 21.4,
+      "operator_codes": "NLB"
+    },
+    {
+      "route_id": 8570,
+      "route_name_en": "1",
+      "start_name_tc": "梅窩碼頭",
+      "start_name_sc": "梅窝码头",
+      "start_name_en": "Mui Wo Ferry Pier",
+      "end_name_tc": "大澳(經塘福懲教所)",
+      "end_name_sc": "大澳(经塘福惩教所)",
+      "end_name_en": "Tai O (via Tong Fuk Correctional Institution)",
+      "full_fare": 21.4,
+      "operator_codes": "NLB"
+    },
+    {
+      "route_id": 1000326,
+      "route_name_en": "1",
+      "start_name_tc": "中環 (港澳碼頭)",
+      "start_name_sc": "中环 (港澳码头)",
+      "start_name_en": "Central (Macao Ferry)",
+      "end_name_tc": "跑馬地(上)(不經遮打道)",
+      "end_name_sc": "跑马地(上)(不经遮打道)",
+      "end_name_en": "Happy Valley (Upper) (omit Chater Road)",
+      "full_fare": 4.8,
+      "operator_codes": "CTB"
+    }
+  ],
+  "route_1001_branches": [
+    {
+      "route_seq": 1,
+      "stop_count": 25,
+      "first_stop_name_tc": "竹園邨總站",
+      "first_stop_name_sc": "竹园邨总站",
+      "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "last_stop_name_tc": "尖沙咀碼頭,海港城",
+      "last_stop_name_sc": "尖沙咀码头,海港城",
+      "last_stop_name_en": "STAR FERRY, HARBOUR CITY"
+    },
+    {
+      "route_seq": 2,
+      "stop_count": 25,
+      "first_stop_name_tc": "尖沙咀碼頭,海港城",
+      "first_stop_name_sc": "尖沙咀码头,海港城",
+      "first_stop_name_en": "STAR FERRY, HARBOUR CITY",
+      "last_stop_name_tc": "竹園邨總站",
+      "last_stop_name_sc": "竹园邨总站",
+      "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+    }
+  ],
+  "route_1001_seq_1_first_three": [
+    {
+      "route_id": 1001,
+      "route_seq": 1,
+      "stop_seq": 1,
+      "stop_id": 4001,
+      "stop_name_tc": "竹園邨總站",
+      "stop_name_sc": "竹园邨总站",
+      "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "stop_pick_drop": 2,
+      "full_fare": 6.7
+    },
+    {
+      "route_id": 1001,
+      "route_seq": 1,
+      "stop_seq": 2,
+      "stop_id": 4002,
+      "stop_name_tc": "天虹小學",
+      "stop_name_sc": "天虹小学",
+      "stop_name_en": "RAINBOW PRIMARY SCHOOL",
+      "stop_pick_drop": 3,
+      "full_fare": 6.7
+    },
+    {
+      "route_id": 1001,
+      "route_seq": 1,
+      "stop_seq": 3,
+      "stop_id": 4003,
+      "stop_name_tc": "馬仔坑遊樂場",
+      "stop_name_sc": "马仔坑游乐场",
+      "stop_name_en": "MA CHAI HANG RECREATION GROUND",
+      "stop_pick_drop": 3,
+      "full_fare": 6.7
+    }
+  ],
+  "stop_4001_routes": [
+    {
+      "route_id": 1001,
+      "route_seq": 1,
+      "route_name_en": "1",
+      "full_fare": 6.7,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "竹園邨總站",
+      "first_stop_name_sc": "竹园邨总站",
+      "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "last_stop_name_tc": "尖沙咀碼頭,海港城",
+      "last_stop_name_sc": "尖沙咀码头,海港城",
+      "last_stop_name_en": "STAR FERRY, HARBOUR CITY"
+    },
+    {
+      "route_id": 1001,
+      "route_seq": 2,
+      "route_name_en": "1",
+      "full_fare": 6.7,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "尖沙咀碼頭,海港城",
+      "first_stop_name_sc": "尖沙咀码头,海港城",
+      "first_stop_name_en": "STAR FERRY, HARBOUR CITY",
+      "last_stop_name_tc": "竹園邨總站",
+      "last_stop_name_sc": "竹园邨总站",
+      "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+    },
+    {
+      "route_id": 1008,
+      "route_seq": 1,
+      "route_name_en": "103",
+      "full_fare": 12.9,
+      "operator_codes": "CTB+KMB",
+      "first_stop_name_tc": "竹園邨總站/<br>竹園邨",
+      "first_stop_name_sc": "竹园邨总站/<br>竹园邨",
+      "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS/<br>Chuk Yuen Estate",
+      "last_stop_name_tc": "蒲飛路巴士總站/<br>蒲飛路",
+      "last_stop_name_sc": "蒲飞路巴士总站/<br>蒲飞路",
+      "last_stop_name_en": "POKFIELD ROAD BUS TERMINUS/<br>Pokfield Road"
+    },
+    {
+      "route_id": 1008,
+      "route_seq": 2,
+      "route_name_en": "103",
+      "full_fare": 12.9,
+      "operator_codes": "CTB+KMB",
+      "first_stop_name_tc": "蒲飛路巴士總站/<br>蒲飛路",
+      "first_stop_name_sc": "蒲飞路巴士总站/<br>蒲飞路",
+      "first_stop_name_en": "POKFIELD ROAD BUS TERMINUS/<br>Pokfield Road",
+      "last_stop_name_tc": "竹園邨總站/<br>竹園邨",
+      "last_stop_name_sc": "竹园邨总站/<br>竹园邨",
+      "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS/<br>Chuk Yuen Estate"
+    },
+    {
+      "route_id": 1028,
+      "route_seq": 1,
+      "route_name_en": "11C",
+      "full_fare": 6.7,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "竹園邨總站",
+      "first_stop_name_sc": "竹园邨总站",
+      "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "last_stop_name_tc": "上秀茂坪總站",
+      "last_stop_name_sc": "上秀茂坪总站",
+      "last_stop_name_en": "SAU MAU PING (UPPER) BUS TERMINUS"
+    },
+    {
+      "route_id": 1028,
+      "route_seq": 2,
+      "route_name_en": "11C",
+      "full_fare": 6.7,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "上秀茂坪總站",
+      "first_stop_name_sc": "上秀茂坪总站",
+      "first_stop_name_en": "SAU MAU PING (UPPER) BUS TERMINUS",
+      "last_stop_name_tc": "竹園邨總站",
+      "last_stop_name_sc": "竹园邨总站",
+      "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+    },
+    {
+      "route_id": 1030,
+      "route_seq": 1,
+      "route_name_en": "11K",
+      "full_fare": 5.8,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "竹園邨總站",
+      "first_stop_name_sc": "竹园邨总站",
+      "first_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "last_stop_name_tc": "紅磡站總站",
+      "last_stop_name_sc": "红磡站总站",
+      "last_stop_name_en": "HUNG HOM STATION BUS TERMINUS"
+    },
+    {
+      "route_id": 1030,
+      "route_seq": 2,
+      "route_name_en": "11K",
+      "full_fare": 5.8,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "紅磡站總站",
+      "first_stop_name_sc": "红磡站总站",
+      "first_stop_name_en": "HUNG HOM STATION BUS TERMINUS",
+      "last_stop_name_tc": "竹園邨總站",
+      "last_stop_name_sc": "竹园邨总站",
+      "last_stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+    },
+    {
+      "route_id": 1325,
+      "route_seq": 1,
+      "route_name_en": "7M",
+      "full_fare": 4.6,
+      "operator_codes": "KMB",
+      "first_stop_name_tc": "樂富總站",
+      "first_stop_name_sc": "乐富总站",
+      "first_stop_name_en": "LOK FU BUS TERMINUS",
+      "last_stop_name_tc": "樂富總站",
+      "last_stop_name_sc": "乐富总站",
+      "last_stop_name_en": "LOK FU BUS TERMINUS"
+    },
+    {
+      "route_id": 1698,
+      "route_seq": 2,
+      "route_name_en": "N26",
+      "full_fare": 23.8,
+      "operator_codes": "CTB",
+      "first_stop_name_tc": "東涌站",
+      "first_stop_name_sc": "东涌站",
+      "first_stop_name_en": "Tung Chung Station",
+      "last_stop_name_tc": "油塘",
+      "last_stop_name_sc": "油塘",
+      "last_stop_name_en": "Yau Tong"
+    }
+  ],
+  "stop_4001_aliases": [
+    {
+      "stop_id": 4001,
+      "stop_name_tc": "竹園邨",
+      "stop_name_sc": "竹园邨",
+      "stop_name_en": "Chuk Yuen Estate"
+    },
+    {
+      "stop_id": 4001,
+      "stop_name_tc": "竹園邨總站",
+      "stop_name_sc": "竹园邨总站",
+      "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS"
+    },
+    {
+      "stop_id": 4001,
+      "stop_name_tc": "竹園邨總站/<br>竹園邨",
+      "stop_name_sc": "竹园邨总站/<br>竹园邨",
+      "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS/<br>Chuk Yuen Estate"
+    }
+  ],
+  "stop_search_竹園邨": [
+    {
+      "stop_id": 4001,
+      "stop_name_tc": "竹園邨",
+      "stop_name_sc": "竹园邨",
+      "stop_name_en": "Chuk Yuen Estate",
+      "x": 837872.0,
+      "y": 822918.0
+    },
+    {
+      "stop_id": 10000181,
+      "stop_name_tc": "竹園邨巴士總站",
+      "stop_name_sc": "竹园邨巴士总站",
+      "stop_name_en": "CHUK YUEN ESTATE BUS TERMINUS",
+      "x": 837842.0,
+      "y": 822929.0
+    }
+  ],
+  "stop_search_浸信會天虹小學": [
+    {
+      "stop_id": 793,
+      "stop_name_tc": "天虹小學",
+      "stop_name_sc": "天虹小学",
+      "stop_name_en": "RAINBOW PRIMARY SCHOOL",
+      "x": 837643.0,
+      "y": 822908.0
+    },
+    {
+      "stop_id": 4002,
+      "stop_name_tc": "天虹小學",
+      "stop_name_sc": "天虹小学",
+      "stop_name_en": "RAINBOW PRIMARY SCHOOL",
+      "x": 837621.0,
+      "y": 822886.0
+    }
+  ],
+  "stop_search_DHL 中亞區樞紐中心": [
+    {
+      "stop_id": 12799,
+      "stop_name_tc": "DHL 中亞區樞紐中心",
+      "stop_name_sc": "DHL 中亚区枢纽中心",
+      "stop_name_en": "DHL's Central Asia Hub",
+      "x": 809548.0,
+      "y": 817389.0
+    },
+    {
+      "stop_id": 12800,
+      "stop_name_tc": "DHL 中亞區樞紐中心",
+      "stop_name_sc": "DHL 中亚区枢纽中心",
+      "stop_name_en": "DHL's Central Asia Hub",
+      "x": 809508.0,
+      "y": 817394.0
+    }
+  ],
+  "operator_stats": [
+    {
+      "operator_code": "CTB",
+      "name_tc": "城巴",
+      "route_count": 604,
+      "stop_count": 2615
+    },
+    {
+      "operator_code": "DB",
+      "name_tc": "愉景灣巴士",
+      "route_count": 12,
+      "stop_count": 43
+    },
+    {
+      "operator_code": "KMB",
+      "name_tc": "九巴",
+      "route_count": 911,
+      "stop_count": 3508
+    },
+    {
+      "operator_code": "LRTFeeder",
+      "name_tc": "港鐵巴士",
+      "route_count": 32,
+      "stop_count": 326
+    },
+    {
+      "operator_code": "LWB",
+      "name_tc": "龍運巴士",
+      "route_count": 92,
+      "stop_count": 760
+    },
+    {
+      "operator_code": "NLB",
+      "name_tc": "新大嶼山巴士",
+      "route_count": 60,
+      "stop_count": 269
+    },
+    {
+      "operator_code": "PI",
+      "name_tc": "馬灣巴士",
+      "route_count": 9,
+      "stop_count": 25
+    },
+    {
+      "operator_code": "XB",
+      "name_tc": "落馬洲/皇崗過境巴士",
+      "route_count": 16,
+      "stop_count": 29
+    }
+  ]
+}

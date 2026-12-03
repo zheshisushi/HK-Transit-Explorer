@@ -1,0 +1,44 @@
+/* Shared light-surface accessibility fixes; structure comes from the working app. */
+body{color:var(--body);background:var(--void)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.brand,.text-link,.btn-outline,.btn-secondary,.btn-small,.icon-btn,.endpoints p,.route-badge,.card-action,.branch-path,.stop-link strong,.fare-value,.journey-summary dd,.candidate-card h2,.service-info strong,.selected-name,.stop-letter,.trip-metrics strong,.stat-value,.bar-value,.data-table caption,.data-table td strong,.busy-name strong,.feature-number,.network-numbers strong,.connection-symbol span{color:var(--white)}
+input,select{color:var(--white);background:var(--input,var(--void))}
+.btn-primary,.site-nav a.is-active{background:var(--blue);color:var(--on-accent,#fff)}
+.btn-primary:hover{background:var(--action-hover,var(--white));color:var(--on-accent,#fff)}
+.site-nav a:hover,.lang-btn:hover,.lang-btn.is-active{color:var(--white);background:var(--raised)}
+.site-nav a.is-active:hover{color:var(--on-accent,#fff);background:var(--blue)}
+.card-action:hover,.text-link:hover,.stop-link:hover strong,.back-link:hover{color:var(--blue)}
+.network-panel,.network-panel figcaption{background:var(--network,var(--panel))}
+.network-plot{color:var(--map-ink,var(--body));opacity:1}
+.data-table tbody tr:nth-child(even){background:var(--raised)}
+.site-footer{border-top:1px solid var(--steel)}
+.brand-secondary{letter-spacing:.08em}
+.btn,.panel,.route-card,.branch-tab,.candidate-card,.service-row,.stat-card,.table-wrap,.busy-card,.feature-card,.empty-state,.explorer-console,.lang-switch,.lang-btn{border-radius:var(--radius)}
+.feature-link:hover,.busy-card:hover{background:var(--raised)}
+.icon-btn:hover{color:var(--on-accent,#fff)}
+.stat-card,.panel,.route-card,.candidate-card,.feature-card,.service-row,.table-wrap,.busy-card{border:1px solid var(--steel)}
+.bar-fill{background:var(--data-ink,var(--white))}
+.bar-track{background:var(--steel)}
+.edition-line{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--steel);padding:12px 0;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.edition-line span:last-child{text-align:right}
+.version-name{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.home-tools{margin-top:64px}
+.home-tools .feature-grid{margin-top:28px}
+.home-route-form .search-panel{display:grid;grid-template-columns:1fr;gap:18px}
+.home-route-form .btn{width:100%}
+.home-route-form h2{margin:12px 0 24px;font-size:26px}
+.home-route-form{scroll-margin-top:130px;min-width:0}
+.home-map{min-width:0;margin:0}
+.home-map svg{display:block;width:100%;height:auto;max-height:360px}
+.home-map figcaption{font-size:12px;line-height:1.6;margin-top:12px}
+.home-map figcaption strong{display:block;color:var(--white);font-size:16px;margin-bottom:4px}
+.home-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.home-metrics>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.home-metrics strong{font-size:44px;line-height:1.1;color:var(--data-ink,var(--white))}
+.home-metrics span{font-size:12px;color:var(--muted)}
+.home-main-title{white-space:pre-line}
+.hero-copy{font-size:17px;line-height:1.7;max-width:620px}
+.design-mark{height:28px;width:28px;display:block}
+.service-info,.candidate-card,.branch-path,.selected-name{overflow-wrap:anywhere}
+@media(max-width:760px){.edition-line{font-size:10px;gap:12px}.home-tools{margin-top:44px}.home-metrics{gap:16px}.home-metrics strong{font-size:30px}.home-metrics span{font-size:11px}.hero-copy{font-size:15px}.home-route-form{padding:24px}.home-route-form .search-panel{grid-template-columns:1fr}.feature-card{min-height:0}.header-inner{row-gap:12px}.site-nav a{min-height:40px}.page-head h1{overflow-wrap:anywhere}}
+@media print{body{background:#fff;color:#222}.site-main{width:100%}.panel,.route-card,.feature-card{box-shadow:none}.edition-line{display:none}}

@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "COMPANY_CODE": {
+      "filename": "COMPANY_CODE.csv",
+      "sha256": "eb8a1c7cfbe790d47b938e67638c4d446e13fe53e9c4f43b2f0a9bd70425fcbd",
+      "export_metadata": [
+        "Exported: 2026-09-24 20:02"
+      ],
+      "source_rows": 14,
+      "missing_values": {}
+    },
+    "ROUTE": {
+      "filename": "ROUTE.csv",
+      "sha256": "3a47c50a573de52c904501f67437bde2f87c9d97f8b57664d4de49287f7710d8",
+      "export_metadata": [
+        "Exported: 2026-09-24 20:01"
+      ],
+      "source_rows": 1607,
+      "missing_values": {
+        "DISTRICT": 1607
+      }
+    },
+    "STOP": {
+      "filename": "STOP.csv",
+      "sha256": "7c024e5a78424583df8da996030de94a293f87d4475573486275f1cd4392d392",
+      "export_metadata": [
+        "Exported: 2026-09-24 20:03"
+      ],
+      "source_rows": 4484,
+      "missing_values": {
+        "STOP_CODE": 4484
+      }
+    },
+    "RSTOP": {
+      "filename": "RSTOP.csv",
+      "sha256": "d35be2672f576b5a5b65d5ead6f563bc288a06440fc6ea2f4fffef9a5dbc9c28",
+      "export_metadata": [
+        "Exported: 2026-09-24 20:03"
+      ],
+      "source_rows": 55852,
+      "missing_values": {}
+    }
+  },
+  "scope": "All supplied routes; split-fare workbook FARE is not imported.",
+  "row_accounting": {
+    "COMPANY_CODE": {
+      "source": 14,
+      "retained": 8,
+      "excluded": 6,
+      "excluded_codes": [
+        "FERRY",
+        "GMB",
+        "KMB+CTB",
+        "LWB+CTB",
+        "PTRAM",
+        "TRAM"
+      ],
+      "reason": "Exclude combined labels and unreferenced operators; retain independent referenced operators"
+    },
+    "ROUTE": {
+      "source": 1607,
+      "retained": 1607,
+      "excluded": 0
+    },
+    "STOP": {
+      "source": 4484,
+      "retained": 4484,
+      "excluded": 0
+    },
+    "RSTOP": {
+      "source": 55852,
+      "retained": 55852,
+      "excluded": 0
+    },
+    "RouteOperator": {
+      "generated": 1736,
+      "additional_joint_links": 129
+    }
+  },
+  "cleaning_rules": [
+    "Empty strings become SQL NULL; required fields fail rather than silently drop records.",
+    "Route numbers/operator codes are text; sequence fields are integers.",
+    "Raw station names, including markup-like text, remain unchanged.",
+    "Omit entirely empty DISTRICT and STOP_CODE; fail if future input contains values.",
+    "Dates and original combined operator codes retained as source text.",
+    "FARE excluded from first-version scope; full fare comes from ROUTE.FULL_FARE."
+  ],
+  "validation": {
+    "foreign_key_violations": [],
+    "integrity_check": "ok",
+    "sqlite_version": "3.53.1",
+    "table_counts": {
+      "Operator": 8,
+      "Route": 1607,
+      "Stop": 4484,
+      "RouteStop": 55852,
+      "RouteOperator": 1736
+    }
+  },
+  "sample": {
+    "route": [
+      [
+        1001,
+        "1",
+        "KMB",
+        6.7
+      ]
+    ],
+    "first_two_stops": [
+      [
+        1,
+        4001,
+        "竹園邨總站"
+      ],
+      [
+        2,
+        4002,
+        "天虹小學"
+      ]
+    ]
+  }
+}
